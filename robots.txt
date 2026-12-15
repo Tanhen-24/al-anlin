@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tanhen-24.github.io/al-anlin/sitemap.xml
