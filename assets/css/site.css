@@ -1,4 +1,4 @@
-@charset "utf-8";
+﻿@charset "utf-8";
 /* ==========================================================================
    AL · Aluminium Land — 品牌官网样式（第二版）
 
@@ -1705,32 +1705,24 @@ ul, ol { list-style: none; }
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 配件 ---------- */
-.acc {
+/* ---------- 套装 ---------- */
+.kit {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(24px, 3.4vw, 56px);
+  margin-top: clamp(40px, 5vw, 72px);
 }
-.acc__card {
-  display: flex;
-  flex-direction: column;
+.kit__item {
   padding-top: 22px;
   border-top: 1px solid var(--border-soft);
 }
-.acc__card img {
-  width: 100%;
-  height: 132px;
-  object-fit: contain;
-  object-position: left center;
-  margin-bottom: 24px;
-}
-.acc__card h3 {
+.kit__item h3 {
   font-size: var(--h3);
   font-weight: 600;
   letter-spacing: -0.02em;
   margin-bottom: 10px;
 }
-.acc__card p {
+.kit__item p {
   font-size: var(--body);
   line-height: 1.65;
   color: var(--text-2);
@@ -1858,7 +1850,7 @@ ul, ol { list-style: none; }
   .logo-grid { grid-template-columns: 1fr 1fr; }
   .logo-specs { grid-column: 1 / -1; }
   .guarantees { grid-template-columns: 1fr; gap: 28px; }
-  .acc { grid-template-columns: 1fr; gap: 36px; }
+  .kit { grid-template-columns: 1fr; gap: 32px; }
   .tiers--light { grid-template-columns: 1fr; }
 }
 
@@ -1871,7 +1863,6 @@ ul, ol { list-style: none; }
   .rhythm__hud .game__stat i { font-size: 12px; }
   .rhythm__stage { aspect-ratio: 1 / 1; }
   .logo-grid { grid-template-columns: 1fr; }
-  .acc__card img { height: 108px; }
   .doc table { font-size: 12px; }
   .doc th, .doc td { padding: 10px 6px; }
   .split__fig--square { max-width: 320px; margin-inline: auto; }
@@ -1895,7 +1886,7 @@ p, li, dd, dt, .fine, .tool__hint, .game__tip, .qa__body p, .step__d span {
 }
 /* 短文本容器：卡片正文、引导语、说明段、参数表、面板 */
 .lead, .pagehead__lead, .hero__lede, .former__desc,
-.form p, .exp__card p, .mini p, .note p, .acc__card p,
+.form p, .exp__card p, .mini p, .note p, .kit__item p,
 .tl p, .split__note, .story p, .logo-specs span, .guarantee span,
 .spec dd, .spec dt, .struct__d, .struct__tag,
 .game__panel-d, .game__panel-t, .tool__foot, .banner__p small,
@@ -1903,3 +1894,13 @@ p, li, dd, dt, .fine, .tool__hint, .game__tip, .qa__body p, .step__d span {
 .foot__copy, .foot__meta p, .notice p {
   text-wrap: balance;
 }
+
+
+/* ---------- IP 与黑底分栏 ---------- */
+.split__fig--ip img { display: block; }
+.sec--black .split__note {
+  color: var(--on-black-2);
+  border-left-color: var(--on-black-line);
+}
+.sec--black .split__text .link { color: var(--on-black); }
+.sec--black .split__text .link:hover { color: var(--white); }
