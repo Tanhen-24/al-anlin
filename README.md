@@ -10,17 +10,17 @@
 
 | 方式 | 地址 | 说明 |
 |---|---|---|
-| **公网** | https://frequently-burlington-cycle-musicians.trycloudflare.com | 任何网络都能打开。**印进计划书用这个** |
-| 局域网 | http://10.83.19.177:8899 | 同一 WiFi 下可访问，隧道不可用时的兜底 |
+| **永久网址** | **https://tanhen-24.github.io/al-anlin/** | GitHub Pages 托管，**永久有效**，不依赖本机。印进计划书用这个 |
+| 源码仓库 | https://github.com/Tanhen-24/al-anlin | 改完推到这里自动更新 |
+| 局域网（仅备用） | http://10.83.19.177:8899 | 同一 WiFi 下可访问，需本机开着服务 |
 
 二维码在 `二维码/`：
 
-- `qr-card.png` —— 成品卡片，可直接拖进 Word / PPT
-- `qr-plan.png` —— 纯二维码，公网地址
-- `qr-lan.png` —— 纯二维码，局域网地址
+- `qr-card.png` —— 成品卡片，可直接拖进 Word / PPT（指向永久网址）
+- `qr-plan.png` —— 纯二维码，永久网址
+- `qr-lan.png` —— 纯二维码，局域网地址（仅备用，会随本机关机失效）
 
-> ⚠️ **公网地址是临时隧道**（Cloudflare Quick Tunnel，无需账号）。它依赖本机开着 `cloudflared` 和本地服务；电脑关机或进程停掉，地址就失效。
-> 想要永久地址，见文末「永久部署」。
+> ✅ **永久有效**：站点托管在 GitHub Pages，任何人任何时间打开都行，不需要我这台电脑开着。更新方式：改 `官网/` 下的源文件 → 推送 → 约 1 分钟自动生效。
 
 ---
 
@@ -189,24 +189,27 @@ python -m http.server 8899 --bind 0.0.0.0 --directory C:\Users\48382\Desktop\商
 
 ---
 
-## 九、永久部署
+## 九、部署（已上线 GitHub Pages）
 
-临时隧道只适合演示。永久地址需要你自己的账号，任选一个：
+**当前永久网址：https://tanhen-24.github.io/al-anlin/**
 
-**Netlify**（最省事，拖拽上传）
-1. 打开 app.netlify.com/drop
-2. 把整个 `官网` 文件夹拖进去
-3. 得到 `xxx.netlify.app`，可在设置里改自定义域名
+仓库 https://github.com/Tanhen-24/al-anlin 的 `main` 分支根目录就是本站，Pages 已开启。改完源文件后：
 
-**Vercel**
 ```powershell
-npx vercel --prod --cwd C:\Users\48382\Desktop\商挑数字营销\官网
+# 1. 构建
+python ..\_work\build\build_site.py
+# 2. 同步到 deploy 目录并推送
+robocopy . ..\_work\deploy /MIR /XD 二维码  # 或手工复制
+cd ..\_work\deploy && git add -A && git commit -m "update" && git push
 ```
 
-**GitHub Pages**
-把 `官网` 目录推到一个仓库，Settings → Pages → 选分支根目录。
+约 1 分钟后自动生效，无需任何额外操作。
 
-**自己的服务器**
-把 `官网` 目录整个放到 Web 根目录即可，无需任何构建。Nginx 记得给 `assets/img/` 开 `Cache-Control: public, max-age=31536000`。
+**换到自己的域名 / 其他平台**（任选）：
 
-部署后重跑 `python ..\_work\build\make_qr.py`（把脚本里的 `PUBLIC` 改成新地址），重新生成二维码。
+- **GitHub Pages 绑自定义域名**：仓库 Settings → Pages → Custom domain，按提示加 CNAME。
+- **Netlify**：把整个 `官网` 文件夹拖到 app.netlify.com/drop（`netlify.toml` 已配好缓存与安全头）。
+- **Vercel**：`npx vercel --prod --cwd 官网`（`vercel.json` 已配好）。
+- **自己的服务器**：把 `官网` 目录放到 Web 根目录即可，无需构建。
+
+换地址后重跑 `python ..\_work\build\make_qr.py`（把 `PUBLIC` 改成新地址），重新生成二维码。
